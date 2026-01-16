@@ -156,4 +156,10 @@ export default defineNuxtConfig({
   vite: {
     plugins: [nuxtUiVueIgnorePlugin()],
   },
+  runtimeConfig: {
+    openaiApiKey: 'taco!',
+    public: {
+      someValue: 'burrito!',
+    },
+  },
 });
