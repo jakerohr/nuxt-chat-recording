@@ -155,6 +155,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/eslint'],
   vite: {
     plugins: [nuxtUiVueIgnorePlugin()],
+    optimizeDeps: {
+      include: ['debug'],
+    },
   },
   runtimeConfig: {
     openaiApiKey: 'taco!',

@@ -1,6 +1,14 @@
 <script setup lang="ts">
 const { chat, messages, sendMessage } = useChat();
 
+const typing = ref(false);
+
+const handleSendMessage = async (message: string) => {
+  typing.value = true;
+  await sendMessage(message);
+  typing.value = false;
+};
+
 const appConfig = useAppConfig();
 const title = computed(() =>
   chat.value?.title
@@ -13,5 +21,5 @@ useHead({
 </script>
 
 <template>
-  <ChatWindow :chat :messages @send-message="sendMessage" />
+  <ChatWindow :chat :messages :typing @send-message="handleSendMessage" />
 </template>
