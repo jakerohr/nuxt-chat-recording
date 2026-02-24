@@ -152,7 +152,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
-  modules: ['@nuxt/ui', '@nuxt/eslint'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/mdc'],
   vite: {
     plugins: [nuxtUiVueIgnorePlugin()],
     optimizeDeps: {
@@ -163,6 +163,12 @@ export default defineNuxtConfig({
     openaiApiKey: 'taco!',
     public: {
       someValue: 'burrito!',
+    },
+  },
+  mdc: {
+    highlight: {
+      theme: 'material-theme-palenight',
+      langs: ['javascript', 'typescript', 'vue', 'html', 'css', 'json'],
     },
   },
 });
